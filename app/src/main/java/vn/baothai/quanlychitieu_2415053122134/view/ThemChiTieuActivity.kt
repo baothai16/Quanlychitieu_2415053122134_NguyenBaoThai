@@ -1,9 +1,12 @@
 package vn.baothai.quanlychitieu_2415053122134.view
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import vn.baothai.quanlychitieu_2415053122134.databinding.ActivityThemChiTieuBinding
 import android.widget.Toast
+import vn.baothai.quanlychitieu_2415053122134.model.ChiTieu
+
 class ThemChiTieuActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityThemChiTieuBinding
@@ -35,5 +38,9 @@ class ThemChiTieuActivity : AppCompatActivity() {
             Toast.makeText(this, "Ghi chú tối đa 100 ký tự", Toast.LENGTH_SHORT).show()
             return
         }
+        val ketQua = Intent()
+        ketQua.putExtra("chiTieu", ChiTieu(ten, soTien, "Khác"))
+        setResult(RESULT_OK, ketQua)
+        finish()
     }
 }
