@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import vn.baothai.quanlychitieu_2415053122134.adapter.ChiTieuAdapter
 import vn.baothai.quanlychitieu_2415053122134.databinding.ActivityMainBinding
 import vn.baothai.quanlychitieu_2415053122134.model.ChiTieu
-
+import android.content.Intent
 class MainActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMainBinding
@@ -22,7 +22,11 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        adapter = ChiTieuAdapter(danhSach) { }
+        adapter = ChiTieuAdapter(danhSach) { item ->
+            val intent = Intent(this, ChiTietChiTieuActivity::class.java)
+            intent.putExtra("chiTieu", item)
+            startActivity(intent)
+        }
         binding.rvChiTieu.layoutManager = LinearLayoutManager(this)
         binding.rvChiTieu.adapter = adapter
     }
